@@ -6,16 +6,6 @@
 # Aim:
 To develop an AI-based image processing system that can automatically detect and count coins in an image using Python and OpenCV, while visualizing all the intermediate processing steps such as grayscale conversion, blurring, edge detection, and contour detection.
 
-# OBJECTIVE:
-
-1. To apply fundamental computer vision techniques to identify circular objects (coins).
-
-2. To understand the use of image preprocessing and feature extraction using OpenCV.
-
-3. To display all intermediate outputs to explain how detection is achieved.
-
-4. To count and label the number of coins accurately.
-
 # ALGORITHM:
 1. Start
 
@@ -101,12 +91,7 @@ plt.show()
 
 # Step 2: Convert Image to Grayscale
 
-kernel = np.ones((5,5), np.uint8)
 
-imageDilated1 = cv2.dilate(
-    imageThresh,
-    kernel,
-    iterations=1
 )
 print("SANTHOSH KUMAR A")
 print("212224230250")
@@ -118,10 +103,7 @@ plt.show()
 
 # Image Dilatation
 
-imageDilated2 = cv2.dilate(
-    imageDilated1,
-    kernel,
-    iterations=1
+
 )
 print("SANTHOSH KUMAR A")
 print("212224230250")
@@ -132,14 +114,6 @@ plt.axis("off")
 plt.show()
 
 # Kernel Erode
-
-kernelErode = np.ones((3,3), np.uint8)
-
-imageEroded = cv2.erode(
-    imageDilated2,
-    kernelErode,
-    iterations=1
-)
 print("SANTHOSH KUMAR A")
 print("212224230250")
 plt.imshow(imageEroded, cmap='gray')
@@ -157,25 +131,12 @@ params.filterByCircularity = False
 params.filterByConvexity = False
 params.filterByInertia = False
 
-detector = cv2.SimpleBlobDetector_create(params)
-
-keypoints = detector.detect(imageEroded)
-
-print("Coins Detected:", len(keypoints))
 
 ## Output:
 Coins Detected: 9
 
 
 # Step 3: Split Image into R,G,B Channels
-
-detectedCoins = cv2.drawKeypoints(
-    imageRGB,
-    keypoints,
-    np.array([]),
-    (255, 0, 0),
-    cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS
-)
 print("SANTHOSH KUMAR A")
 print("212224230250")
 
